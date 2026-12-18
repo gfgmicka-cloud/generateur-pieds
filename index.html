@@ -81,53 +81,13 @@
 </header>
 
 <main>
-  <div class="carte">
-    <label>Cadrage</label>
-    <div class="cadrage">
-      <button type="button" id="btn-pieds" class="actif">🦶 Pieds seuls</button>
-      <button type="button" id="btn-femme">👗 Femme entière pieds nus</button>
-    </div>
-
-    <label for="prompt">Ton prompt (écris la couleur du vernis dedans)</label>
-    <textarea id="prompt" placeholder="Ex : vernis noir brillant, chaîne dorée… (vide = vernis rouge brillant)"></textarea>
-    <div class="exemples">
-      <button type="button" data-prompt="vernis rouge brillant, chaîne dorée">Rouge + marbre</button>
-      <button type="button" data-prompt="vernis noir brillant">Noir + parquet</button>
-      <button type="button" data-prompt="vernis bleu nuit brillant">Bleu nuit + sable</button>
-      <button type="button" data-prompt="french pédicure propre">French + spa</button>
-      <button type="button" data-prompt="vernis violet brillant, chaîne argentée">Violet</button>
-      <button type="button" data-prompt="vernis turquoise brillant">Turquoise</button>
-      <button type="button" data-prompt="vernis doré métallisé">Doré</button>
-      <button type="button" data-prompt="vernis corail brillant, bague d'orteil fine">Corail</button>
-    </div>
-
-    <label for="decor">Décor</label>
-    <select id="decor">
-      <option value="__hasard__">🎲 Décor au hasard (varié)</option>
-      <option value="on light marble with white roses beside the feet, soft diffused daylight, shallow depth of field">Marbre clair &amp; roses blanches</option>
-      <option value="on fine beach sand, grains of sand sticking to the skin and between the toes, footprints in the sand, bright beach sunlight, blurred sea in background">Sable de plage</option>
-      <option value="on warm wooden parquet floor, cozy window light, blurred plant in background">Parquet maison</option>
-      <option value="on green grass, blades of grass between the toes, small white flowers, hem of a white dress, soft summer daylight">Herbe &amp; jardin</option>
-      <option value="on a white terry spa towel, rose petals and water droplets on the skin, relaxing spa light">Spa &amp; pétales de rose</option>
-      <option value="on rumpled white bedsheets, soft morning window light">Lit, draps blancs</option>
-      <option value="on the edge of a bathtub, light tiles, wet skin with water reflections">Salle de bain</option>
-      <option value="at the edge of a swimming pool, blue tiles, wet feet with water droplets, bright summer sunlight">Bord de piscine</option>
-      <option value="on light wooden stairs, cozy home light">Escalier en bois</option>
-      <option value="in a bright living room, beige sofa, soft window light">Salon, canapé beige</option>
-      <option value="on a sunny terrace, warm stone tiles, golden hour light">Terrasse ensoleillée</option>
-      <option value="in a flower garden, colorful flowers around the feet, soft daylight">Jardin fleuri</option>
-      <option value="in a photo studio, pastel pink background, soft professional lighting">Studio fond pastel</option>
-      <option value="on sunny cobblestone street, warm afternoon light">Pavés ensoleillés</option>
-      <option value="on a soft fluffy rug, cozy indoor light">Tapis moelleux</option>
-      <option value="in a hammock, relaxed summer shade, dappled sunlight">Hamac</option>
-      <option value="at the edge of a calm lake, wet sand, soft evening light">Bord de lac</option>
-    </select>
-
-    <div id="statut" role="status"></div>
-    <div id="resultat"></div>
-    <a id="telecharger" href="#" target="_blank" rel="noopener">⬇️ Ouvrir / télécharger l'image</a>
-    <a class="perchance" href="https://perchance.org/generateur-pieds-mickael" target="_blank" rel="noopener">✨ Ouvrir aussi le générateur sur Perchance</a>
-    <p class="mention">Sur Perchance, si l'image est masquée par tes réglages de sécurité, clique « change settings », confirme que tu as plus de 18 ans et désactive le filtre PG13.</p>
+  <div class="carte" style="text-align:center">
+    <p style="font-size:18px;line-height:1.55;margin:6px 0 4px">Ton générateur vit sur <strong>Perchance</strong> : champ prompt libre, pieds seuls ou femme entière pieds nus, décors et vernis variés.</p>
+    <p style="color:var(--doux);line-height:1.55;margin:8px 0 18px">Perchance refuse d'afficher ses images intégrées dans un autre site, donc le bouton ci-dessous ouvre ton générateur directement là où la génération marche vraiment.</p>
+    <a class="perchance" style="font-size:20px;padding:20px" href="https://perchance.org/generateur-pieds-mickael" target="_blank" rel="noopener">✨ Ouvrir le générateur sur Perchance</a>
+    <p class="mention" style="margin-top:16px">Idées de prompt à écrire là-bas : « vernis noir brillant, sur du sable », « robe blanche, femme entière, bord de piscine », « vernis rouge, marbre et roses blanches » — ou laisse le champ vide pour le hasard.</p>
+    <p class="mention">Si l'image est masquée par tes réglages de sécurité Perchance, clique « change settings », confirme que tu as plus de 18 ans et désactive le filtre PG13.</p>
+    <p class="mention">Images générées par IA — illustrations · Femmes adultes uniquement · Style beauté / pédicure</p>
   </div>
 </main>
 
@@ -135,7 +95,7 @@
   <div class="grille">
     <div class="info">
       <h2>🎨 Comment ça marche ?</h2>
-      <p>Choisis le cadrage et le décor, écris la couleur du vernis dans le prompt, puis appuie sur Générer. Le service gratuit crée une image à la fois : patiente environ 45 secondes entre deux générations.</p>
+      <p>Ouvre le générateur Perchance, écris ton prompt ou laisse le hasard choisir cadrage, décor et vernis, puis appuie sur « Générer une autre image ». Chaque image prend quelques dizaines de secondes.</p>
     </div>
     <div class="info">
       <h2>🤖 Images générées par IA</h2>
@@ -151,138 +111,11 @@
 <footer>
   Images générées par IA — illustrations · Femmes adultes uniquement · Style beauté / pédicure<br>
   <a href="#" id="lienInstaller">📱 Installer l'appli sur mobile</a><br>
-  Génération gratuite par <a href="https://pollinations.ai" target="_blank" rel="noopener">Pollinations</a> (petit logo possible sur l'image)
+  Générateur hébergé gratuitement par <a href="https://perchance.org" target="_blank" rel="noopener">Perchance</a>
 </footer>
 
-<div class="barre"><div class="interieur">
-  <button id="generer" type="button">✨ Générer une image</button>
-</div></div>
 
-<script>
-(function(){
-  var cadrage = "pieds";
-  var btnPieds = document.getElementById("btn-pieds");
-  var btnFemme = document.getElementById("btn-femme");
-  var promptEl = document.getElementById("prompt");
-  var decorEl = document.getElementById("decor");
-  var generer = document.getElementById("generer");
-  var statut = document.getElementById("statut");
-  var resultat = document.getElementById("resultat");
-  var telecharger = document.getElementById("telecharger");
-  var attenteJusqua = 0;
-  var minuteur = null;
 
-  function choisirCadrage(c){
-    cadrage = c;
-    btnPieds.classList.toggle("actif", c === "pieds");
-    btnFemme.classList.toggle("actif", c === "femme");
-  }
-  btnPieds.addEventListener("click", function(){ choisirCadrage("pieds"); });
-  btnFemme.addEventListener("click", function(){ choisirCadrage("femme"); });
-
-  var exemples = document.querySelectorAll(".exemples button");
-  for (var i = 0; i < exemples.length; i++){
-    exemples[i].addEventListener("click", function(){
-      promptEl.value = this.getAttribute("data-prompt");
-      promptEl.focus();
-    });
-  }
-
-  function hasard(liste){ return liste[Math.floor(Math.random()*liste.length)]; }
-  var TENUES = ["a flowing white summer dress","an elegant red dress","a floral summer dress","a white spa bathrobe","a black dress","rolled-up blue jeans","denim shorts","a floral skirt","black leggings","satin pajamas","a yellow summer dress","a blue summer dress"];
-  var VERNIS = ["glossy bright red nail polish with shiny reflections","glossy bright red nail polish with shiny reflections","glossy bright red nail polish with shiny reflections","glossy black nail polish","glossy deep blue nail polish","soft pink glossy nail polish","clean french pedicure with white tips","glossy white nail polish","glossy burgundy nail polish","glossy purple nail polish","glossy turquoise nail polish","glossy coral nail polish","metallic gold nail polish","metallic silver nail polish","glossy nude beige nail polish","pastel lavender nail polish","mint green glossy nail polish"];
-  var BIJOUX = ["fine delicate gold ankle chain just above the ankle bone","fine delicate silver ankle chain just above the ankle bone","delicate pearl ankle bracelet","fine toe ring on the second toe","no ankle jewelry"];
-  var PEAUX = ["light skin tone","warm tan skin tone","golden brown skin tone","deep brown skin tone","olive skin tone"];
-  function construirePrompt(){
-    var perso = promptEl.value.trim();
-    var sujet = cadrage === "femme"
-      ? hasard([
-          "full body photo of an adult woman standing barefoot, wearing " + hasard(TENUES) + ", whole body visible from head to bare feet, feet not cropped, margin above head and below feet",
-          "full body photo of an adult woman walking barefoot toward the camera, wearing " + hasard(TENUES) + ", whole body visible from head to bare feet, feet not cropped",
-          "full body photo of an adult woman seen from behind walking barefoot, wearing " + hasard(TENUES) + ", whole body visible from head to bare feet, feet not cropped",
-          "photo of an adult woman sitting on the ground with legs extended, bare feet toward the camera, wearing " + hasard(TENUES) + ", whole body visible",
-          "photo of an adult woman sitting on a sofa, bare feet flat on the floor, wearing " + hasard(TENUES) + ", whole body visible",
-          "photo of an adult woman lying on her side, bare feet visible, wearing " + hasard(TENUES) + ", whole body visible"
-        ])
-      : hasard([
-          "close-up beauty photo of an adult woman's elegant bare feet and lower legs, both feet fully visible and separated, no face",
-          "beauty photo of an adult woman's bare feet and legs from the knees down, both feet fully visible and separated, no face"
-        ]);
-    var decor = decorEl.value;
-    if (decor === "__hasard__"){
-      var options = [];
-      for (var i = 1; i < decorEl.options.length; i++) options.push(decorEl.options[i].value);
-      decor = hasard(options);
-    }
-    var demande = perso ? perso + ", " : "";
-    return demande + "ultra realistic pedicure beauty photography, shot on a real camera, " + sujet +
-      ", " + hasard(PEAUX) +
-      ", " + (perso ? "nail polish color exactly as requested above" : hasard(VERNIS)) +
-      ", " + hasard(BIJOUX) +
-      ", feet flat, toes clearly separated, both feet fully visible, " +
-      decor +
-      ", slim elegant feet with a natural arch, exactly five separate toes on each foot, big toe larger than the other toes, toes decreasing in size, normal sized toenails, slim ankles, real skin texture with visible pores, natural skin imperfections, slight photographic grain, realistic shadows and ground contact, sharp focus";
-  }
-
-  function demarrerAttente(secondes){
-    attenteJusqua = Date.now() + secondes * 1000;
-    generer.disabled = true;
-    if (minuteur) clearInterval(minuteur);
-    minuteur = setInterval(function(){
-      var reste = Math.ceil((attenteJusqua - Date.now()) / 1000);
-      if (reste <= 0){
-        clearInterval(minuteur);
-        generer.disabled = false;
-        generer.textContent = "✨ Générer une image";
-      } else {
-        generer.textContent = "⏳ Prochaine image dans " + reste + " s";
-      }
-    }, 250);
-  }
-
-  generer.addEventListener("click", function(){
-    var seed = Math.floor(Math.random() * 1000000000);
-    var url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(construirePrompt()) +
-      "?width=512&height=768&seed=" + seed;
-    generer.disabled = true;
-    generer.textContent = "🎨 Génération en cours…";
-    statut.textContent = "Création de l'image, ça peut prendre jusqu'à une minute…";
-    telecharger.style.display = "none";
-
-    fetch(url).then(function(reponse){
-      if (reponse.status === 402 || reponse.status === 429){
-        return reponse.json().catch(function(){ return null; }).then(function(data){
-          var message = data && data.error && data.error.message ? data.error.message : "";
-          var m = message.match(/Retry after (\d+)s/);
-          var delai = m ? parseInt(m[1], 10) : 45;
-          statut.textContent = "Le service gratuit demande une petite pause : réessaie dans " + delai + " secondes.";
-          demarrerAttente(delai);
-        });
-      }
-      if (!reponse.ok) throw new Error("http " + reponse.status);
-      return reponse.blob().then(function(blob){
-        var src = URL.createObjectURL(blob);
-        resultat.innerHTML = "";
-        var img = document.createElement("img");
-        img.src = src;
-        img.alt = "Image générée par IA — illustration, pieds de femme adulte style beauté / pédicure";
-        resultat.appendChild(img);
-        var mention = document.createElement("div");
-        mention.className = "mention";
-        mention.textContent = "Image générée par IA — illustration · Femme adulte";
-        resultat.appendChild(mention);
-        telecharger.href = url;
-        telecharger.style.display = "inline-block";
-        statut.textContent = "Voilà ! Une nouvelle génération sera possible dans environ 45 secondes.";
-        demarrerAttente(45);
-      });
-    }).catch(function(){
-      statut.textContent = "La génération a échoué (service gratuit parfois saturé). Réessaie dans une minute.";
-      demarrerAttente(45);
-    });
-  });
-})();
-</script>
 <script>
 (function(){
   var bandeau=document.getElementById('bandeauInstall');
