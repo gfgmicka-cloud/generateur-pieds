@@ -11,26 +11,38 @@
 <meta name="apple-mobile-web-app-title" content="Pieds IA">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Générateur de pieds de femme — images IA beauté & pédicure</title>
+<title>Générateur de pieds de femme — images IA beauté &amp; pédicure</title>
 <meta name="description" content="Génère gratuitement des images IA de pieds de femme adulte, style beauté et pédicure : vernis brillant, chaîne de cheville dorée, décors marbre, sable, herbe et spa. Images générées par IA — illustrations.">
 <style>
-  :root{
-    --rose:#e11d48; --rose-fonce:#9f1239; --or:#c9a227;
-    --fond:#fff7f5; --carte:#ffffff; --texte:#2b1a1e; --doux:#7a5c63;
-  }
+  :root{--rose:#e11d48;--rose-fonce:#9f1239;--or:#c9a227;--fond:#fff7f5;--carte:#fff;--texte:#2b1a1e;--doux:#7a5c63}
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#fff1f2,#fff7f5 40%,#fdf6ec);color:var(--texte)}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#fff1f2,#fff7f5 40%,#fdf6ec);color:var(--texte);padding-bottom:96px}
   header{text-align:center;padding:28px 16px 8px}
   h1{margin:0;font-size:clamp(26px,6vw,44px);line-height:1.15}
   h1 .accent{color:var(--rose)}
   .sous-titre{margin:10px auto 0;max-width:640px;color:var(--doux);font-size:clamp(15px,3.5vw,18px)}
   .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 12px 4px}
   .badge{background:var(--carte);border:1px solid #f5d0d8;color:var(--rose-fonce);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
-  main{max-width:880px;margin:18px auto;padding:0 14px 10px}
-  .cadre{background:var(--carte);border:1px solid #f3d9de;border-radius:20px;box-shadow:0 12px 40px rgba(159,18,57,.10);overflow:hidden}
-  .cadre iframe{display:block;width:100%;height:min(820px,125vh);min-height:560px;border:none}
-  .aide{text-align:center;color:var(--doux);font-size:14px;margin:14px 8px 0}
-  .aide a{color:var(--rose-fonce);font-weight:600}
+  main{max-width:880px;margin:18px auto;padding:0 14px}
+  .carte{background:var(--carte);border:1px solid #f3d9de;border-radius:20px;box-shadow:0 12px 40px rgba(159,18,57,.10);padding:18px}
+  label{font-weight:700;display:block;margin:14px 0 8px}
+  label:first-child{margin-top:0}
+  .cadrage{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cadrage button{padding:14px 8px;font-size:16px;font-weight:700;border-radius:14px;border:2px solid #f5d0d8;background:#fff;color:var(--rose-fonce);cursor:pointer}
+  .cadrage button.actif{background:var(--rose);border-color:var(--rose);color:#fff}
+  textarea,select{width:100%;padding:12px;border:2px solid #f5d0d8;border-radius:14px;font-size:16px;font-family:inherit;background:#fff}
+  textarea{min-height:64px;resize:vertical}
+  .exemples{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .exemples button{border:1px solid #f5d0d8;background:#fff7f5;color:var(--rose-fonce);border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer}
+  #resultat{margin-top:18px;text-align:center}
+  #resultat img{max-width:100%;max-height:78vh;border-radius:16px;box-shadow:0 10px 30px rgba(43,26,30,.18)}
+  .mention{color:var(--doux);font-size:13px;margin-top:8px}
+  #statut{color:var(--doux);min-height:22px;margin-top:12px;text-align:center;font-size:15px}
+  #telecharger{display:none;margin-top:10px;color:var(--rose-fonce);font-weight:700}
+  .barre{position:fixed;left:0;right:0;bottom:0;background:rgba(255,247,245,.96);border-top:1px solid #f3d9de;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+  .barre .interieur{max-width:880px;margin:0 auto}
+  #generer{width:100%;padding:16px;font-size:18px;font-weight:800;border:none;border-radius:16px;background:linear-gradient(90deg,var(--rose),var(--rose-fonce));color:#fff;cursor:pointer}
+  #generer:disabled{opacity:.55;cursor:wait}
   section.infos{max-width:880px;margin:26px auto 0;padding:0 14px}
   .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
   .info{background:var(--carte);border:1px solid #f3d9de;border-radius:16px;padding:16px}
@@ -38,10 +50,6 @@
   .info p{margin:0;color:var(--doux);font-size:15px;line-height:1.5}
   footer{text-align:center;padding:30px 16px 40px;color:var(--doux);font-size:14px;line-height:1.7}
   footer a{color:var(--rose-fonce);font-weight:600;text-decoration:none}
-  @media (max-width:640px){
-    .cadre iframe{height:118vh;min-height:520px}
-    header{padding-top:20px}
-  }
   .bandeau{display:none;position:sticky;top:0;z-index:50;background:var(--rose-fonce);color:#fff;padding:12px 14px;align-items:center;gap:10px;box-shadow:0 4px 18px rgba(159,18,57,.25)}
   .bandeau.visible{display:flex}
   .bandeau .txt{flex:1;font-size:15px;line-height:1.35}
@@ -51,6 +59,7 @@
   #btnFermerBandeau{background:transparent;color:#fff;font-size:20px;padding:6px 8px}
   .instructions{display:none;background:#fff1f2;border-bottom:1px solid #f5d0d8;padding:12px 16px;font-size:15px;line-height:1.55}
   .instructions.visible{display:block}
+  .perchance{display:block;text-align:center;margin-top:14px;padding:14px;border:2px solid #f5d0d8;border-radius:16px;color:var(--rose-fonce);font-weight:800;text-decoration:none;background:#fff7f5}
   @media (min-width:821px){.bandeau,.instructions{display:none!important}}
 </style>
 </head>
@@ -72,18 +81,61 @@
 </header>
 
 <main>
-  <div class="cadre">
-    <!-- Générateur Perchance intégré. Remplacer le nom si l'adresse publiée diffère. -->
-    <iframe id="generateur" src="https://null.perchance.org/generateur-pieds-mickael" title="Générateur d'images de pieds de femme" loading="lazy" allow="clipboard-write"></iframe>
+  <div class="carte">
+    <label>Cadrage</label>
+    <div class="cadrage">
+      <button type="button" id="btn-pieds" class="actif">🦶 Pieds seuls</button>
+      <button type="button" id="btn-femme">👗 Femme entière pieds nus</button>
+    </div>
+
+    <label for="prompt">Ton prompt (écris la couleur du vernis dedans)</label>
+    <textarea id="prompt" placeholder="Ex : vernis noir brillant, chaîne dorée… (vide = vernis rouge brillant)"></textarea>
+    <div class="exemples">
+      <button type="button" data-prompt="vernis rouge brillant, chaîne dorée">Rouge + marbre</button>
+      <button type="button" data-prompt="vernis noir brillant">Noir + parquet</button>
+      <button type="button" data-prompt="vernis bleu nuit brillant">Bleu nuit + sable</button>
+      <button type="button" data-prompt="french pédicure propre">French + spa</button>
+      <button type="button" data-prompt="vernis violet brillant, chaîne argentée">Violet</button>
+      <button type="button" data-prompt="vernis turquoise brillant">Turquoise</button>
+      <button type="button" data-prompt="vernis doré métallisé">Doré</button>
+      <button type="button" data-prompt="vernis corail brillant, bague d'orteil fine">Corail</button>
+    </div>
+
+    <label for="decor">Décor</label>
+    <select id="decor">
+      <option value="__hasard__">🎲 Décor au hasard (varié)</option>
+      <option value="on light marble with white roses beside the feet, soft diffused daylight, shallow depth of field">Marbre clair &amp; roses blanches</option>
+      <option value="on fine beach sand, grains of sand sticking to the skin and between the toes, footprints in the sand, bright beach sunlight, blurred sea in background">Sable de plage</option>
+      <option value="on warm wooden parquet floor, cozy window light, blurred plant in background">Parquet maison</option>
+      <option value="on green grass, blades of grass between the toes, small white flowers, hem of a white dress, soft summer daylight">Herbe &amp; jardin</option>
+      <option value="on a white terry spa towel, rose petals and water droplets on the skin, relaxing spa light">Spa &amp; pétales de rose</option>
+      <option value="on rumpled white bedsheets, soft morning window light">Lit, draps blancs</option>
+      <option value="on the edge of a bathtub, light tiles, wet skin with water reflections">Salle de bain</option>
+      <option value="at the edge of a swimming pool, blue tiles, wet feet with water droplets, bright summer sunlight">Bord de piscine</option>
+      <option value="on light wooden stairs, cozy home light">Escalier en bois</option>
+      <option value="in a bright living room, beige sofa, soft window light">Salon, canapé beige</option>
+      <option value="on a sunny terrace, warm stone tiles, golden hour light">Terrasse ensoleillée</option>
+      <option value="in a flower garden, colorful flowers around the feet, soft daylight">Jardin fleuri</option>
+      <option value="in a photo studio, pastel pink background, soft professional lighting">Studio fond pastel</option>
+      <option value="on sunny cobblestone street, warm afternoon light">Pavés ensoleillés</option>
+      <option value="on a soft fluffy rug, cozy indoor light">Tapis moelleux</option>
+      <option value="in a hammock, relaxed summer shade, dappled sunlight">Hamac</option>
+      <option value="at the edge of a calm lake, wet sand, soft evening light">Bord de lac</option>
+    </select>
+
+    <div id="statut" role="status"></div>
+    <div id="resultat"></div>
+    <a id="telecharger" href="#" target="_blank" rel="noopener">⬇️ Ouvrir / télécharger l'image</a>
+    <a class="perchance" href="https://perchance.org/generateur-pieds-mickael" target="_blank" rel="noopener">✨ Ouvrir aussi le générateur sur Perchance</a>
+    <p class="mention">Sur Perchance, si l'image est masquée par tes réglages de sécurité, clique « change settings », confirme que tu as plus de 18 ans et désactive le filtre PG13.</p>
   </div>
-  <p class="aide">Le générateur met parfois 1 à 2 minutes à créer une image, c'est normal. S'il ne s'affiche pas ici, <a href="https://perchance.org/generateur-pieds-mickael" target="_blank" rel="noopener">ouvre-le directement sur Perchance</a>.</p>
 </main>
 
 <section class="infos">
   <div class="grille">
     <div class="info">
       <h2>🎨 Comment ça marche ?</h2>
-      <p>Écris ton prompt dans le champ du générateur (par exemple « vernis noir brillant, sur du sable »), ou laisse-le vide pour un tirage au hasard calibré beauté / pédicure, puis appuie sur « Générer une autre image ». Relance autant de fois que tu veux.</p>
+      <p>Choisis le cadrage et le décor, écris la couleur du vernis dans le prompt, puis appuie sur Générer. Le service gratuit crée une image à la fois : patiente environ 45 secondes entre deux générations.</p>
     </div>
     <div class="info">
       <h2>🤖 Images générées par IA</h2>
@@ -99,8 +151,138 @@
 <footer>
   Images générées par IA — illustrations · Femmes adultes uniquement · Style beauté / pédicure<br>
   <a href="#" id="lienInstaller">📱 Installer l'appli sur mobile</a><br>
-  Générateur hébergé gratuitement par <a href="https://perchance.org" target="_blank" rel="noopener">Perchance</a> (publicité affichée dans le cadre du générateur)
+  Génération gratuite par <a href="https://pollinations.ai" target="_blank" rel="noopener">Pollinations</a> (petit logo possible sur l'image)
 </footer>
+
+<div class="barre"><div class="interieur">
+  <button id="generer" type="button">✨ Générer une image</button>
+</div></div>
+
+<script>
+(function(){
+  var cadrage = "pieds";
+  var btnPieds = document.getElementById("btn-pieds");
+  var btnFemme = document.getElementById("btn-femme");
+  var promptEl = document.getElementById("prompt");
+  var decorEl = document.getElementById("decor");
+  var generer = document.getElementById("generer");
+  var statut = document.getElementById("statut");
+  var resultat = document.getElementById("resultat");
+  var telecharger = document.getElementById("telecharger");
+  var attenteJusqua = 0;
+  var minuteur = null;
+
+  function choisirCadrage(c){
+    cadrage = c;
+    btnPieds.classList.toggle("actif", c === "pieds");
+    btnFemme.classList.toggle("actif", c === "femme");
+  }
+  btnPieds.addEventListener("click", function(){ choisirCadrage("pieds"); });
+  btnFemme.addEventListener("click", function(){ choisirCadrage("femme"); });
+
+  var exemples = document.querySelectorAll(".exemples button");
+  for (var i = 0; i < exemples.length; i++){
+    exemples[i].addEventListener("click", function(){
+      promptEl.value = this.getAttribute("data-prompt");
+      promptEl.focus();
+    });
+  }
+
+  function hasard(liste){ return liste[Math.floor(Math.random()*liste.length)]; }
+  var TENUES = ["a flowing white summer dress","an elegant red dress","a floral summer dress","a white spa bathrobe","a black dress","rolled-up blue jeans","denim shorts","a floral skirt","black leggings","satin pajamas","a yellow summer dress","a blue summer dress"];
+  var VERNIS = ["glossy bright red nail polish with shiny reflections","glossy bright red nail polish with shiny reflections","glossy bright red nail polish with shiny reflections","glossy black nail polish","glossy deep blue nail polish","soft pink glossy nail polish","clean french pedicure with white tips","glossy white nail polish","glossy burgundy nail polish","glossy purple nail polish","glossy turquoise nail polish","glossy coral nail polish","metallic gold nail polish","metallic silver nail polish","glossy nude beige nail polish","pastel lavender nail polish","mint green glossy nail polish"];
+  var BIJOUX = ["fine delicate gold ankle chain just above the ankle bone","fine delicate silver ankle chain just above the ankle bone","delicate pearl ankle bracelet","fine toe ring on the second toe","no ankle jewelry"];
+  var PEAUX = ["light skin tone","warm tan skin tone","golden brown skin tone","deep brown skin tone","olive skin tone"];
+  function construirePrompt(){
+    var perso = promptEl.value.trim();
+    var sujet = cadrage === "femme"
+      ? hasard([
+          "full body photo of an adult woman standing barefoot, wearing " + hasard(TENUES) + ", whole body visible from head to bare feet, feet not cropped, margin above head and below feet",
+          "full body photo of an adult woman walking barefoot toward the camera, wearing " + hasard(TENUES) + ", whole body visible from head to bare feet, feet not cropped",
+          "full body photo of an adult woman seen from behind walking barefoot, wearing " + hasard(TENUES) + ", whole body visible from head to bare feet, feet not cropped",
+          "photo of an adult woman sitting on the ground with legs extended, bare feet toward the camera, wearing " + hasard(TENUES) + ", whole body visible",
+          "photo of an adult woman sitting on a sofa, bare feet flat on the floor, wearing " + hasard(TENUES) + ", whole body visible",
+          "photo of an adult woman lying on her side, bare feet visible, wearing " + hasard(TENUES) + ", whole body visible"
+        ])
+      : hasard([
+          "close-up beauty photo of an adult woman's elegant bare feet and lower legs, both feet fully visible and separated, no face",
+          "beauty photo of an adult woman's bare feet and legs from the knees down, both feet fully visible and separated, no face"
+        ]);
+    var decor = decorEl.value;
+    if (decor === "__hasard__"){
+      var options = [];
+      for (var i = 1; i < decorEl.options.length; i++) options.push(decorEl.options[i].value);
+      decor = hasard(options);
+    }
+    var demande = perso ? perso + ", " : "";
+    return demande + "ultra realistic pedicure beauty photography, shot on a real camera, " + sujet +
+      ", " + hasard(PEAUX) +
+      ", " + (perso ? "nail polish color exactly as requested above" : hasard(VERNIS)) +
+      ", " + hasard(BIJOUX) +
+      ", feet flat, toes clearly separated, both feet fully visible, " +
+      decor +
+      ", slim elegant feet with a natural arch, exactly five separate toes on each foot, big toe larger than the other toes, toes decreasing in size, normal sized toenails, slim ankles, real skin texture with visible pores, natural skin imperfections, slight photographic grain, realistic shadows and ground contact, sharp focus";
+  }
+
+  function demarrerAttente(secondes){
+    attenteJusqua = Date.now() + secondes * 1000;
+    generer.disabled = true;
+    if (minuteur) clearInterval(minuteur);
+    minuteur = setInterval(function(){
+      var reste = Math.ceil((attenteJusqua - Date.now()) / 1000);
+      if (reste <= 0){
+        clearInterval(minuteur);
+        generer.disabled = false;
+        generer.textContent = "✨ Générer une image";
+      } else {
+        generer.textContent = "⏳ Prochaine image dans " + reste + " s";
+      }
+    }, 250);
+  }
+
+  generer.addEventListener("click", function(){
+    var seed = Math.floor(Math.random() * 1000000000);
+    var url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(construirePrompt()) +
+      "?width=512&height=768&seed=" + seed;
+    generer.disabled = true;
+    generer.textContent = "🎨 Génération en cours…";
+    statut.textContent = "Création de l'image, ça peut prendre jusqu'à une minute…";
+    telecharger.style.display = "none";
+
+    fetch(url).then(function(reponse){
+      if (reponse.status === 402 || reponse.status === 429){
+        return reponse.json().catch(function(){ return null; }).then(function(data){
+          var message = data && data.error && data.error.message ? data.error.message : "";
+          var m = message.match(/Retry after (\d+)s/);
+          var delai = m ? parseInt(m[1], 10) : 45;
+          statut.textContent = "Le service gratuit demande une petite pause : réessaie dans " + delai + " secondes.";
+          demarrerAttente(delai);
+        });
+      }
+      if (!reponse.ok) throw new Error("http " + reponse.status);
+      return reponse.blob().then(function(blob){
+        var src = URL.createObjectURL(blob);
+        resultat.innerHTML = "";
+        var img = document.createElement("img");
+        img.src = src;
+        img.alt = "Image générée par IA — illustration, pieds de femme adulte style beauté / pédicure";
+        resultat.appendChild(img);
+        var mention = document.createElement("div");
+        mention.className = "mention";
+        mention.textContent = "Image générée par IA — illustration · Femme adulte";
+        resultat.appendChild(mention);
+        telecharger.href = url;
+        telecharger.style.display = "inline-block";
+        statut.textContent = "Voilà ! Une nouvelle génération sera possible dans environ 45 secondes.";
+        demarrerAttente(45);
+      });
+    }).catch(function(){
+      statut.textContent = "La génération a échoué (service gratuit parfois saturé). Réessaie dans une minute.";
+      demarrerAttente(45);
+    });
+  });
+})();
+</script>
 <script>
 (function(){
   var bandeau=document.getElementById('bandeauInstall');
