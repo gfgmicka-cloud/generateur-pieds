@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e11d48">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pieds IA">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Générateur de pieds de femme — images IA beauté & pédicure</title>
 <meta name="description" content="Génère gratuitement des images IA de pieds de femme adulte, style beauté et pédicure : vernis brillant, chaîne de cheville dorée, décors marbre, sable, herbe et spa. Images générées par IA — illustrations.">
 <style>
@@ -34,9 +42,25 @@
     .cadre iframe{height:118vh;min-height:520px}
     header{padding-top:20px}
   }
+  .bandeau{display:none;position:sticky;top:0;z-index:50;background:var(--rose-fonce);color:#fff;padding:12px 14px;align-items:center;gap:10px;box-shadow:0 4px 18px rgba(159,18,57,.25)}
+  .bandeau.visible{display:flex}
+  .bandeau .txt{flex:1;font-size:15px;line-height:1.35}
+  .bandeau .txt strong{display:block;font-size:16px}
+  .bandeau button{border:none;border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px;cursor:pointer}
+  #btnInstaller{background:#fff;color:var(--rose-fonce)}
+  #btnFermerBandeau{background:transparent;color:#fff;font-size:20px;padding:6px 8px}
+  .instructions{display:none;background:#fff1f2;border-bottom:1px solid #f5d0d8;padding:12px 16px;font-size:15px;line-height:1.55}
+  .instructions.visible{display:block}
+  @media (min-width:821px){.bandeau,.instructions{display:none!important}}
 </style>
 </head>
 <body>
+<div class="bandeau" id="bandeauInstall" role="region" aria-label="Installer l'application">
+  <div class="txt"><strong>📱 Mets l'appli sur ton écran d'accueil</strong>Générateur en un tap, plein écran, comme une vraie appli.</div>
+  <button id="btnInstaller" type="button">Installer</button>
+  <button id="btnFermerBandeau" type="button" aria-label="Fermer">✕</button>
+</div>
+<div class="instructions" id="instructionsInstall"></div>
 <header>
   <h1>👣 Générateur de <span class="accent">pieds de femme</span></h1>
   <p class="sous-titre">Crée gratuitement des images style beauté &amp; pédicure : vernis brillant, chaîne de cheville dorée, marbre et roses blanches, sable, herbe ou spa. Pieds seuls ou femme entière pieds nus.</p>
@@ -59,7 +83,7 @@
   <div class="grille">
     <div class="info">
       <h2>🎨 Comment ça marche ?</h2>
-      <p>Appuie sur « Générer une autre image » : le cadrage, la couleur du vernis, le décor et la pose sont tirés au hasard dans une sélection calibrée beauté / pédicure. Relance autant de fois que tu veux.</p>
+      <p>Écris ton prompt dans le champ du générateur (par exemple « vernis noir brillant, sur du sable »), ou laisse-le vide pour un tirage au hasard calibré beauté / pédicure, puis appuie sur « Générer une autre image ». Relance autant de fois que tu veux.</p>
     </div>
     <div class="info">
       <h2>🤖 Images générées par IA</h2>
@@ -74,7 +98,39 @@
 
 <footer>
   Images générées par IA — illustrations · Femmes adultes uniquement · Style beauté / pédicure<br>
+  <a href="#" id="lienInstaller">📱 Installer l'appli sur mobile</a><br>
   Générateur hébergé gratuitement par <a href="https://perchance.org" target="_blank" rel="noopener">Perchance</a> (publicité affichée dans le cadre du générateur)
 </footer>
+<script>
+(function(){
+  var bandeau=document.getElementById('bandeauInstall');
+  var instructions=document.getElementById('instructionsInstall');
+  var btn=document.getElementById('btnInstaller');
+  var fermer=document.getElementById('btnFermerBandeau');
+  var lien=document.getElementById('lienInstaller');
+  var deferred=null;
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  var mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||window.innerWidth<=820;
+  function montrer(){ if(mobile&&!standalone){ bandeau.classList.add('visible'); } }
+  if(localStorage.getItem('bandeauInstallFerme')!=='1'){ montrer(); }
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; montrer(); });
+  function aide(){
+    var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+    instructions.innerHTML=ios
+      ? "<strong>Sur iPhone / iPad :</strong> appuie sur le bouton <strong>Partager</strong> de Safari, puis <strong>« Sur l'écran d'accueil »</strong>, puis <strong>Ajouter</strong>."
+      : "<strong>Sur Android :</strong> ouvre le menu <strong>⋮</strong> du navigateur, puis <strong>« Installer l'application »</strong> ou <strong>« Ajouter à l'écran d'accueil »</strong>.";
+    instructions.classList.add('visible');
+  }
+  function installer(){
+    if(deferred){ deferred.prompt(); deferred.userChoice.then(function(){ deferred=null; bandeau.classList.remove('visible'); }); }
+    else{ aide(); }
+  }
+  btn.addEventListener('click',installer);
+  fermer.addEventListener('click',function(){ bandeau.classList.remove('visible'); instructions.classList.remove('visible'); localStorage.setItem('bandeauInstallFerme','1'); });
+  lien.addEventListener('click',function(e){ e.preventDefault(); localStorage.removeItem('bandeauInstallFerme'); montrer(); installer(); window.scrollTo({top:0,behavior:'smooth'}); });
+  window.addEventListener('appinstalled',function(){ bandeau.classList.remove('visible'); instructions.classList.remove('visible'); });
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+})();
+</script>
 </body>
 </html>

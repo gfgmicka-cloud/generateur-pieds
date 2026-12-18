@@ -1,0 +1,14 @@
+{
+  "name": "Générateur de pieds de femme",
+  "short_name": "Pieds IA",
+  "description": "Génère gratuitement des images IA de pieds de femme adulte, style beauté et pédicure. Images générées par IA — illustrations.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff7f5",
+  "theme_color": "#e11d48",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
